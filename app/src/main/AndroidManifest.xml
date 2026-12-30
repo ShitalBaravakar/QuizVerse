@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- needed so the app can find the phone's text-to-speech engine (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="QuizVerse"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyQuiz">
+
+        <activity android:name=".SplashActivity" android:exported="true" android:theme="@style/Theme.MyQuiz.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="quizverse" android:host="exam" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".AuthActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".QuizActivity" android:resizeableActivity="false" />
+        <activity android:name=".ResultActivity" />
+        <activity android:name=".CertificateActivity" />
+        <activity android:name=".MistakeNotebookActivity" />
+        <activity android:name=".AiCoachActivity" />
+        <activity android:name=".AudioLearningActivity" />
+        <activity android:name=".StudyModeActivity" />
+        <activity android:name=".StudentDashboardActivity" />
+        <activity android:name=".TeacherDashboardActivity" />
+        <activity android:name=".LeaderboardActivity" />
+        <activity android:name=".WeakTopicsActivity" />
+        <activity android:name=".ReportActivity" />
+        <activity android:name=".SubjectsActivity" />
+        <activity android:name=".SubjectQuestionsActivity" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".NotesActivity" />
+        <activity android:name=".ExamsActivity" />
+        <activity android:name=".ExamResultsActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>
