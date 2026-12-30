@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- hero stats -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/bg_hero" android:elevation="4dp" android:orientation="horizontal"
+        android:paddingTop="20dp" android:paddingBottom="20dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvStatStudents" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Students" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvStatAttempts" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Attempts" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvStatAvg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="0%" android:textColor="#F6DC8E" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Average" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+
+    <LinearLayout android:id="@+id/filterBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:orientation="vertical">
+        <EditText android:id="@+id/etSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_card" android:padding="12dp"
+            android:hint="🔍 Search student (name / email / subject)" android:inputType="text"
+            android:maxLines="1" android:imeOptions="actionSearch" android:textSize="16sp" />
+        <Spinner android:id="@+id/spSubject" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnExport" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="Export"
+                style="?attr/materialButtonOutlinedStyle" />
+            <Button android:id="@+id/btnWeak" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:layout_weight="1" android:text="Weak topics"
+                style="?attr/materialButtonOutlinedStyle" />
+            <Button android:id="@+id/btnClear" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:layout_weight="1" android:text="Clear data"
+                android:textColor="#C62828"
+                style="?attr/materialButtonOutlinedStyle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvWho" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:layout_marginBottom="4dp" android:textColor="@color/text_primary"
+        android:textSize="18sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvHint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" android:textColor="@color/text_secondary" android:textSize="13sp" />
+
+    <!-- empty state -->
+    <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="260dp" android:gravity="center" android:orientation="vertical" android:padding="24dp"
+        android:visibility="gone">
+        <TextView android:layout_width="110dp" android:layout_height="110dp" android:background="@drawable/bg_chip_xp"
+            android:gravity="center" android:text="📊" android:textSize="50sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="No results yet" android:textColor="@color/text_primary"
+            android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center"
+            android:text="When students finish a quiz, their scores will show up here."
+            android:textColor="@color/text_secondary" android:textSize="15sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal">
+    <!-- student side menu (hidden for teachers) -->
+    <FrameLayout android:id="@+id/tabSlot" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:orientation="vertical">
+        <FrameLayout android:id="@+id/baseContent" android:layout_width="match_parent"
+            android:layout_height="0dp" android:layout_weight="1" />
+        <!-- old Back / Home bar: teachers only -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/card_bg" android:orientation="horizontal" android:padding="8dp">
+            <Button android:id="@+id/navBack" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="&#8249;  Back" android:textAllCaps="false"
+                style="?attr/materialButtonOutlinedStyle" />
+            <Button android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="8dp" android:text="Home" android:textAllCaps="false" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

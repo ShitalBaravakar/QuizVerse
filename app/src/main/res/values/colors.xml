@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#E8B84D</color>
+    <color name="primary_dark">#D9A441</color>
+    <color name="primary_light">#2B2412</color>
+    <color name="accent">#E8B84D</color>
+    <color name="accent_dark">#B8862B</color>
+    <color name="text_primary">#F5F5F5</color>
+    <color name="text_secondary">#B8AE9C</color>
+    <color name="violet">#B8862B</color>
+    <color name="app_bg">#0B0907</color>
+    <color name="border">#3A2F22</color>
+    <color name="card_bg">#1A1612</color>
+    <color name="card_border">#3A2F22</color>
+    <color name="tint_bg">#241E17</color>
+    <color name="grad_start">#1E1813</color>
+    <color name="grad_center">#120F0C</color>
+    <color name="grad_end">#080605</color>
+    <color name="btn_soft">#2B231B</color>
+    <color name="track">#3A2F22</color>
+    <color name="hint_bg">#2B2412</color>
+    <color name="hint_text">#F6DC8E</color>
+    <color name="stat_correct_bg">#12372B</color>
+    <color name="stat_wrong_bg">#3F1D1D</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:orientation="vertical" android:padding="16dp">
+
+    <ListView android:id="@+id/lvResults" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="0dp"
+        android:clipToPadding="false" android:listSelector="@android:color/transparent" />
+
+    <!-- empty state -->
+    <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:padding="24dp"
+        android:visibility="gone">
+        <TextView android:layout_width="120dp" android:layout_height="120dp" android:background="@drawable/bg_chip_xp"
+            android:gravity="center" android:text="🏆" android:textSize="56sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="22dp" android:text="No quizzes yet" android:textColor="@color/text_primary"
+            android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center"
+            android:text="Take your first quiz and your score and certificate will show up here."
+            android:textColor="@color/text_secondary" android:textSize="15sp" />
+        <Button android:id="@+id/btnStartQuiz" android:layout_width="match_parent" android:layout_height="56dp"
+            android:layout_marginTop="26dp" android:text="🚀  Start a quiz" android:textAllCaps="false" android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>

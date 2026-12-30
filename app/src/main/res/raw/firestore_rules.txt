@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeacher() {
+      return request.auth != null &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
+    }
+
+    // users/{uid}: name, email, role ("student" by default; set "teacher" manually in the console)
+    match /users/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow create: if request.auth != null && request.auth.uid == uid
+                    && (request.resource.data.role == 'student' || request.resource.data.role == 'teacher');
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+    }
+
+    // Anyone can pick Student or Teacher at registration (no access code).
+
+    // results: students create/read their own, teachers read everything
+    match /results/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
+      allow delete: if isTeacher();   // "Clear all data" in Teacher Dashboard
+    }
+
+    // leaderboard/{uid}: points, percentSum, attempts, name. Any signed-in user can read; each user writes only their own row
+    match /leaderboard/{uid} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow delete: if isTeacher();
+    }
+
+    // mistakes: a student's own wrong answers (Mistake Notebook); only "mastered" may be changed later
+    match /mistakes/{id} {
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mastered', 'yourAnswer']);
+      allow delete: if isTeacher();
+    }
+
+    // subjects added by the teacher + their questions: everyone signed in can read, only teachers can change
+    match /subjects/{sid} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if isTeacher();
+      match /questions/{qid} {
+        allow read: if request.auth != null;
+        allow create, update, delete: if isTeacher();
+      }
+    }
+
+    // study notes (PDF / Excel kept in Firestore as chunks): everyone signed in can read, only teachers upload / delete
+    match /notes/{nid} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if isTeacher();
+      match /chunks/{cid} {
+        allow read: if request.auth != null;
+        allow create, update, delete: if isTeacher();
+      }
+    }
+
+    // settings/hidden: {ids: [...]} built-in subjects the teacher removed from the student list
+    match /settings/{id} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if isTeacher();
+    }
+
+    // examJoins/{examId_uid}: written when a student starts an exam; the teacher sees who joined
+    match /examJoins/{id} {
+      allow create, update: if request.auth != null && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isTeacher());
+      allow delete: if isTeacher();
+    }
+
+    // exams scheduled by the teacher: everyone signed in can read, only teachers change
+    match /exams/{id} {
+      allow read: if request.auth != null;
+      allow create, update, delete: if isTeacher();
+    }
+  }
+}

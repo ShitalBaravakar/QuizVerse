@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient" android:fillViewport="true"
+    android:scrollbars="none">
+<LinearLayout
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp" android:gravity="end" android:orientation="horizontal">
+        <Button android:id="@+id/btnLogoutTop" android:layout_width="wrap_content" android:layout_height="40dp"
+            android:minWidth="0dp" android:minHeight="0dp" android:paddingStart="18dp" android:paddingEnd="18dp"
+            android:text="⏻  Logout" android:textSize="14sp" android:textColor="#C62828"
+            style="?attr/materialButtonOutlinedStyle" />
+    </LinearLayout>
+    <ImageView android:id="@+id/ivBanner" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true"
+        android:src="@drawable/brand_banner" android:contentDescription="QuizVerse" android:layout_marginBottom="14dp" />
+    <TextView android:id="@+id/tvWelcome" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp" android:textSize="16sp" />
+    <TextView android:id="@+id/tvStreak" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp" android:background="@drawable/bg_chip_xp" android:paddingStart="14dp"
+        android:paddingEnd="14dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textColor="@color/primary" android:textSize="14sp" android:textStyle="bold" android:visibility="gone" />
+    <LinearLayout android:id="@+id/llTeacherNotice" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" />
+    <LinearLayout android:id="@+id/llExamNotice" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" />
+    <TextView android:id="@+id/tvChoose" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Choose a subject" android:textSize="24sp" android:textStyle="bold"
+        android:layout_marginBottom="12dp" />
+    <EditText android:id="@+id/etSubjectSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:hint="🔍 Search subject" android:inputType="text" android:maxLines="1" android:imeOptions="actionSearch"
+        android:layout_marginBottom="8dp" />
+    <TextView android:id="@+id/tvNoSubject" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="No subject found" android:gravity="center" android:padding="16dp" android:visibility="gone" />
+    <LinearLayout android:id="@+id/llCategories" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+        <Button android:id="@+id/btnLeaderboard" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🏆 Leaderboard" />
+        <Button android:id="@+id/btnTheme" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginStart="8dp" android:layout_weight="1" android:backgroundTint="@color/btn_soft"
+            android:textColor="@color/text_primary" android:text="🌙 Dark mode" />
+    </LinearLayout>
+    <Button android:id="@+id/btnMistakes" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="📓 Mistake Notebook" />
+    <Button android:id="@+id/btnCoach" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="🧠 AI Coach" />
+    <Button android:id="@+id/btnAudio" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="🎧 Audio Learning Mode" />
+    <Button android:id="@+id/btnStudy" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="📴 Offline Study Mode" />
+    <Button android:id="@+id/btnNotes" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="📝 Study Notes" />
+    <Button android:id="@+id/btnExams" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:backgroundTint="@color/btn_soft" android:textColor="@color/text_primary"
+        android:text="📅 Exams" />
+    <Button android:id="@+id/btnMyResults" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="My Results &amp; Certificates" />
+    <Button android:id="@+id/btnTeacher" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="Teacher Dashboard" android:visibility="gone" />
+</LinearLayout>
+</ScrollView>

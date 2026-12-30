@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- hero stats -->
+    <LinearLayout android:id="@+id/heroCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/bg_hero" android:elevation="4dp" android:orientation="horizontal"
+        android:paddingTop="20dp" android:paddingBottom="20dp" android:visibility="gone">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvTaken" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Quizzes" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvAvg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#F6DC8E" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Average" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvBest" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Best score" android:textColor="#D4D4D4" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvHint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="18dp" android:text="📜  Your certificates" android:textColor="@color/text_primary"
+        android:textSize="18sp" android:textStyle="bold" android:visibility="gone" />
+    <TextView android:id="@+id/tvHint2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp" android:text="Tap a result to open its certificate"
+        android:textColor="@color/text_secondary" android:textSize="13sp" android:visibility="gone" />
+</LinearLayout>

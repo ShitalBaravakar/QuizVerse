@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static background (free to draw): the QuizVerse picture. Pages with AnimatedBackground replace it with the animated version. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="#1B1611" android:endColor="#070605" />
+        </shape>
+    </item>
+    <item>
+        <bitmap android:src="@drawable/bg_quizverse" android:gravity="fill" />
+    </item>
+</layer-list>
