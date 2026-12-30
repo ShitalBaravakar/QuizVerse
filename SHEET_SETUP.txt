@@ -1,0 +1,92 @@
+Google Sheet + E-mail service (one-time setup)
+==============================================
+This ONE Google Apps Script does three jobs (all free, no Firebase paid plan needed):
+  a) adds every finished exam to a Google Sheet,
+  b) e-mails students when a teacher schedules an exam (teacher, start / end time, marks, "Join exam" link),
+  c) e-mails the certificate to a student right after he/she submits an exam.
+
+1. Create a new Google Sheet (name: QuizVerse Results).
+2. Extensions -> Apps Script -> delete old code, paste the code below. Change SECRET to your own word.
+3. Deploy -> New deployment -> Web app -> Execute as: Me -> Access: Anyone -> Deploy.
+   Google asks for permission (Sheets + "Send email as you"): Allow. (Advanced -> Go to project (unsafe) -> Allow)
+4. Copy the Web app URL (ends with /exec).
+5. In SheetSync.java set SCRIPT_URL = "<that URL>" and SECRET = "<same word>". Rebuild the app.
+6. Publish the new firestore.rules in Firebase Console (Firestore Database -> Rules -> paste -> Publish).
+
+Notes:
+- E-mails are sent from the Google account that deployed the script.
+  Free Gmail account: about 100 recipients per day. Google Workspace: about 1500 per day.
+  So an exam for 40 students uses 40 of the daily limit (each certificate e-mail uses 1).
+- If you edit the Apps Script later: Deploy -> Manage deployments -> Edit -> New version -> Deploy.
+  (Changing the code needs a NEW VERSION, otherwise the old code keeps running.)
+- If SCRIPT_URL is empty nothing is sent (the app still works, only e-mails and the Sheet are skipped).
+- "Join exam" link: opens a small page that has an "Open in QuizVerse" button. Works on an Android phone with the app installed.
+- Need Excel? In the Sheet: File -> Download -> .xlsx.
+- Old results: Teacher Dashboard -> Export -> "Send all results to Google Sheet".
+
+----- Apps Script code -----
+const SECRET = 'change-me';   // must match SECRET in SheetSync.java
+const PACKAGE = 'com.myquiz.app';
+
+// "Join exam" page opened from the e-mail
+function doGet(e) {
+  const id = String((e && e.parameter && e.parameter.join) || '').replace(/[^A-Za-z0-9_-]/g, '');
+  const intentUrl = 'intent://exam/' + id + '#Intent;scheme=quizverse;package=' + PACKAGE + ';end';
+  const html = '<!DOCTYPE html><html><head><base target="_top"></head>'
+    + '<body style="font-family:Arial,sans-serif;text-align:center;padding:40px 20px">'
+    + '<h2 style="color:#B45309">QuizVerse exam</h2>'
+    + '<p>Tap the button to open the exam in the QuizVerse app. Log in and the exam opens.</p>'
+    + '<p style="margin:30px 0"><a href="' + intentUrl + '" target="_top" style="background:#FACC15;color:#000;'
+    + 'padding:14px 28px;border-radius:10px;text-decoration:none;font-size:18px">Open in QuizVerse</a></p>'
+    + '<p style="color:#777;font-size:13px">Open this page on your Android phone. QuizVerse must be installed.</p>'
+    + '</body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle('QuizVerse')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  if (d.secret !== SECRET) return ContentService.createTextOutput('denied');
+
+  // e-mail (exam announcement / certificate). No sheet lock needed.
+  if (d.action === 'mail') {
+    const opt = { subject: d.subject, body: d.text || '', htmlBody: d.html, name: 'QuizVerse' };
+    if (d.attachData) {
+      opt.attachments = [Utilities.newBlob(Utilities.base64Decode(d.attachData), 'image/png', d.attachName || 'certificate.png')];
+    }
+    let sent = 0;
+    (d.to || []).forEach(function (addr) {
+      try { MailApp.sendEmail(Object.assign({ to: addr }, opt)); sent++; } catch (x) { }
+    });
+    return ContentService.createTextOutput('mailed ' + sent);
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName('Results') || ss.insertSheet('Results');
+    if (d.action === 'clear') {                       // when "Clear all data" is used in the app
+      if (sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1);
+      return ContentService.createTextOutput('cleared');
+    }
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(['Date', 'Time', 'Name', 'Email', 'Subject', 'Score', 'Total', 'Percent', 'ID']);
+      sh.setFrozenRows(1);
+      sh.getRange(1, 1, 1, 9).setFontWeight('bold');
+    }
+    if (sh.getLastRow() > 1) {
+      const ids = sh.getRange(2, 9, sh.getLastRow() - 1, 1).getValues().flat();
+      if (ids.indexOf(d.id) >= 0) return ContentService.createTextOutput('dup');
+    }
+    const t = new Date(d.time);
+    sh.appendRow([
+      Utilities.formatDate(t, 'Asia/Kolkata', 'dd MMM yyyy'),
+      Utilities.formatDate(t, 'Asia/Kolkata', 'hh:mm a'),
+      d.name, d.email, d.subject, d.score, d.total, d.percent, d.id
+    ]);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
